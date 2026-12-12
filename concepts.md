@@ -22,3 +22,32 @@ RPD: Request per Day - peticiones
 TPD: Token per Day
 
 
+## CONTEXT WINDOWS
+Es la cantidad máxima de Tokens que el modelo puede "recordar" o procesar en una sola interacción:
+
+- Prompt
+- El contexto
+- La respuesta del modelo
+
+## PROMPT
+Un prompt es una especificación de entrada que guía el comportamiento de un modelo para producir un resultado determinado.
+
+prompt(Entrada + Instrucciones + Contexto) -> Módelo -> Salida
+
+### COMPONENTES DE UN PROMPT
+- Objetivo claro: Lo que queremos lograr
+- Contexto: información relevante para mejorar la respuesta
+- Restricciones: Longitud, formato, tono, etc
+- Formato de salida: JSON, lista, código, etc
+
+#### ROLES PROMPTS:
+- System: Es la personalidad o contrato con la IA, Es el de mayor jerarquía.
+- User: Lo que envía el usuario humano(texto, imágenes, documentos, etc).
+- Assistant: Las respuestas previas de la IA. Se usa para pre-cargar respuesta.
+
+### ESTRUCTURA DE UN PROMPT
+- Rol
+- Tarea
+- Contexto
+- Restricciones
+- Formato de salida
