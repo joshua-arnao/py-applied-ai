@@ -51,3 +51,28 @@ prompt(Entrada + Instrucciones + Contexto) -> Módelo -> Salida
 - Contexto
 - Restricciones
 - Formato de salida
+
+## TÉCNICAS DE PROMPTING
+### ZERO-SHOT
+ES una técnia la cual no se le pasa ejemplos y se confía en el conocimiento del modelo. se usa en:
+- Tareas simples
+- Cuando el modelo ya "sabe"
+- Ahorrar tokens
+
+### FEW-SHOT
+Es una técnica que agre ejemplos a la petición para guiar al modelo como respoder(se entrena el comportamiento exacto del modelo). Aprende patronos y se usa en:
+- Cuando quieres un formato especifico
+- En clasificaciones, parsing, transformación de datos
+
+### CHAIN OF THOUGHT(CoT)
+Es cuando haces que el modelo razone paso a paso en lugar de responder de forma directa. Descompone el problema internamente. Se usa en:
+- Problemas complejos
+- Mátematicas, lógica, decisiones
+- Debugging
+> Está técnica es un poco mas costosa
+
+### PROMPT TEMPLATING
+Es cuando se crean plantillas reutilizables para tus prompts. Son prompts dinámicos. Se usa en:
+- APIs
+- Automatización
+- Productos con IA
