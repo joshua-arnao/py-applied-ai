@@ -7,8 +7,9 @@ from dotenv import load_dotenv
 
 from openai import OpenAI
 
-agent = OpenAI()
+load_dotenv()
 
+agent = OpenAI()
 
 def run_json_mode():
     print("Respuesta en Texto Libre")
@@ -59,4 +60,4 @@ def run_json_mode():
     json_data = json.loads(response_json.choices[0].message.content)
 
     print(f"Rpta JSON: {json_data}")
-    print(f"JSON - Año de creación: {json_data["creation_year"]}")
+    
