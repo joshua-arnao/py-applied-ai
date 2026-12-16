@@ -66,7 +66,7 @@ def execute_tool(name: str, arguments: dict) -> str:
     }
 
     if name not in available_functions:
-        return json.dumps("error": f"Función '{name}' no encontrada")
+        return json.dumps("error:", f"Función '{name}' no encontrada")
     
     result = available_functions[name](**arguments)
 
@@ -96,9 +96,10 @@ def run_chat_with_tools(user_message: str) -> str:
 
     print(f"\nUsuario: {user_message}")
 
-    if response.choices[0].message.content.tool_calls:
-        print(f"IA decide usar herramientas")
-        messages.append()
+    print(response.choices[0].message.content.tool_calls)
+    # if response.choices[0].message.content.tool_calls:
+    #     print(f"IA decide usar herramientas")
+    #     messages.append()
 
-    json_data = json.loads(response.choices[0].message.content)
+    # json_data = json.loads(response.choices[0].message.content)
 

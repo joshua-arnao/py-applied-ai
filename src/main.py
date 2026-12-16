@@ -4,6 +4,7 @@ from src.prompts.prompt_template import run_prompt_template
 from src.prompts.json import run_json_mode
 from src.prompts.news_extractor import run_news_extractor
 from src.prompts.news_extrator_api import run_news_extractor_api
+from src.prompts.function_calling import run_chat_with_tools
 
 def main():
     # run_zer_few_shot()
@@ -11,7 +12,8 @@ def main():
     # run_prompt_template()
     # run_json_mode()
     # run_news_extractor()
-    run_news_extractor_api()
+    # run_news_extractor_api()
+    run_chat_with_tools("Dime cual es el clima de madrid")
 
     print("\nEjecución completada")
 

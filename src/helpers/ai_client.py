@@ -23,8 +23,8 @@ def call_ai_tools(messages: list, temperature: float = 0.1, response_format: str
         model="gpt-6-luna",
         messages=messages,
         temperature=temperature,
-        response_format={"type": {response_format}}
-        tools=tools
+        response_format={"type": {response_format}},
+        tools=tools,
         tool_choice=tool_choice
     )
 
