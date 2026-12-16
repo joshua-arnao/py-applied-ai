@@ -76,3 +76,7 @@ Es cuando se crean plantillas reutilizables para tus prompts. Son prompts dinám
 - APIs
 - Automatización
 - Productos con IA
+
+## FUNCTION CALLING
+Es la capacidad de los modelos de IA para elegir y llamar funciones de tu sistema pasando datos estrucutrados. Se convierte en un orquestador de acciones.
+
