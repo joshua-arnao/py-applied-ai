@@ -6,6 +6,7 @@ load_dotenv()
 
 client = OpenAI()
 
+
 def call_ai(messages: list, temperature: float = 0.1, response_format: str = "text") -> str:
     """Función que crea y ejecutar el cliente"""
     response = client.chat.completions.create(
@@ -16,6 +17,7 @@ def call_ai(messages: list, temperature: float = 0.1, response_format: str = "te
     )
 
     return response.choices[0].message.content
+
 
 def call_ai_tools(messages: list, temperature: float = 0.1, response_format: str = "text", tools: list = omit, tool_choice: str = omit) -> str:
     """Función que crea y ejecutar el cliente"""
@@ -28,4 +30,4 @@ def call_ai_tools(messages: list, temperature: float = 0.1, response_format: str
         tool_choice=tool_choice
     )
 
-    return response.choices[0].message.content
+    return response.choices[0].message

@@ -18,9 +18,9 @@ TOOLS = [
                         "type": "string",
                         "description": "El nombre de la ciudad, ej: 'Madrid' o 'México City'"
                     },
-                    "unity": {
+                    "unit": {
                         "type": "string",
-                        "enum": ["celcius", "fahrenheit"],
+                        "enum": ["celsius", "fahrenheit"],
                         "description": "Unidad de temperatura"
                     }
                 },
@@ -29,6 +29,7 @@ TOOLS = [
         }
     }
 ]
+
 
 def get_weather(city: str, unit: str = "celsius") -> dict:
     """Obtener clima"""
@@ -50,56 +51,83 @@ def get_weather(city: str, unit: str = "celsius") -> dict:
 
     temp = wheater_data["temperature"]
     if unit == "fahrenheit":
-        temp = (temp * 9/5)*32
+        temp = (temp * 9/5) + 32
 
     return {
         "city": city,
-        "temperature": f"{temp}°{'C' if unit == 'celcius' else 'F'}",
+        "temperature": f"{temp}°{'C' if unit == 'celsius' else 'F'}",
         "wind_speed": f"{wheater_data.get('wind_speed', 0)} Km/h"
     }
 
+
 def execute_tool(name: str, arguments: dict) -> str:
     """Mapea el nombre de la función real"""
-
     available_functions = {
         "get_weather": get_weather
     }
 
     if name not in available_functions:
-        return json.dumps("error:", f"Función '{name}' no encontrada")
-    
+        return json.dumps("error:" f"Función '{name}' no encontrada")
+
     result = available_functions[name](**arguments)
 
     return json.dumps(result, ensure_ascii=False)
 
+
 client = OpenAI()
+
 
 def run_chat_with_tools(user_message: str) -> str:
     messages = [
-            {
-                "role": "system",
-                "content": "Eres un asistente con acceso a herramientas."
-            },
-            {
-                "role": "user",
-                "content": user_message
-            }
-        ]
+        {
+            "role": "system",
+            "content": "Eres un asistente con acceso a herramientas."
+        },
+        {
+            "role": "user",
+            "content": user_message
+        }
+    ]
 
     response = client.chat.completions.create(
-        model="gpt-6-luna",
+        model="gpt-4o-mini",
         messages=messages,
-        response_format={"type": "json_object"},
+        response_format={"type": "text"},
         tools=TOOLS,
-        tool_choice="auto"
+        tool_choice="auto",
     )
 
     print(f"\nUsuario: {user_message}")
 
-    print(response.choices[0].message.content.tool_calls)
-    # if response.choices[0].message.content.tool_calls:
-    #     print(f"IA decide usar herramientas")
-    #     messages.append()
+    if response.choices[0].message.tool_calls:
+        print(f"\nIA decide usar herramientas")
+        messages.append(response.choices[0].message)
 
-    # json_data = json.loads(response.choices[0].message.content)
+        for tool_call in response.choices[0].message.tool_calls:
+            function_name = tool_call.function.name
+            arguments = json.loads(tool_call.function.arguments)
 
+            print(f" -> {function_name}({arguments})")
+
+            result = execute_tool(function_name, arguments)
+
+            print(f"RESULTADO: {result}")
+
+            messages.append({
+                "role": "tool",
+                "tool_call_id": tool_call.id,
+                "content": result
+            })
+
+        final_response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=messages,
+            response_format={"type": "text"},
+        ).choices[0].message
+
+    else:
+        final_response = response.choices[0].message
+
+    print(f"\nIA: {final_response.content}")
+
+    return final_response.content
