@@ -33,7 +33,6 @@ TOOLS = [
 
 def get_weather(city: str, unit: str = "celsius") -> dict:
     """Obtener clima"""
-
     simulated_data = {
         "madrid": {"temperature": 18, "wind_speed": 10.2},
         "mexico city": {"temperature": 22, "wind_speed": 1.0},
@@ -90,17 +89,18 @@ def run_chat_with_tools(user_message: str) -> str:
     ]
 
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         messages=messages,
         response_format={"type": "text"},
         tools=TOOLS,
         tool_choice="auto",
+        reasoning_effort="none"
     )
 
     print(f"\nUsuario: {user_message}")
 
     if response.choices[0].message.tool_calls:
-        print(f"\nIA decide usar herramientas")
+        print(f"\n--- IA decide usar herramientas ------------")
         messages.append(response.choices[0].message)
 
         for tool_call in response.choices[0].message.tool_calls:
@@ -120,9 +120,10 @@ def run_chat_with_tools(user_message: str) -> str:
             })
 
         final_response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gpt-6-luna",
             messages=messages,
             response_format={"type": "text"},
+            reasoning_effort="none"
         ).choices[0].message
 
     else:

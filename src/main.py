@@ -5,6 +5,7 @@ from src.prompts.json import run_json_mode
 from src.prompts.news_extractor import run_news_extractor
 from src.prompts.news_extrator_api import run_news_extractor_api
 from src.prompts.function_calling import run_chat_with_tools
+from src.prompts.function_calling_api import run_chat_with_tools
 
 
 def main():
@@ -14,8 +15,9 @@ def main():
     # run_json_mode()
     # run_news_extractor()
     # run_news_extractor_api()
-    run_chat_with_tools("qué clima hace en Madrid?")
-    run_chat_with_tools("Cuál es la capital de España?")
+    # run_chat_with_tools("qué clima hace en Madrid?")
+    # run_chat_with_tools("Cuál es la capital de España?")
+    run_chat_with_tools("Que clima hay en Lima?")
 
     print("\nEjecución completada")
 
