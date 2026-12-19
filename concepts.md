@@ -80,3 +80,50 @@ Es cuando se crean plantillas reutilizables para tus prompts. Son prompts dinám
 ## FUNCTION CALLING
 Es la capacidad de los modelos de IA para elegir y llamar funciones de tu sistema pasando datos estrucutrados. Se convierte en un orquestador de acciones.
 
+## RAG
+Es una técnina que combina la generación de un texto de un LLM con la recuperación de información de una base de datos o un conjunto de coducmentos especificos y generar una respuesta usando esa información como **contexto**
+
+### ¿QUÉ SIGNIFICA RAG?
+#### R - Retrivial (Recuperación)
+Busca y trae información relevante de una fuente externa.
+
+#### A - Augmented (Aumentado)
+El contexto del modelo se enriquece con esa información recuperada.
+
+#### G - Generation (Generación)
+Genera una respuesta en el lenguaje natural usando tanto el conocimiento previo así como fragmentos recuperados del contexto
+
+
+### ¿QUÉ RESUELVE RAG?
+Cuando no usamos RAG, lo modelos de lenguaje tienen los siguientes problema:
+1. Fecha de corte: Solo saben lo que existe hasta cuando fueron entrenados.
+2. Alucinaciones: Inventan respuestas.
+
+RAG resuelve ambos problemas porque se basa en documentos reales y actualizados por nosotros en mayoría.
+
+## SIMILITUD DE COSENO
+Es una métrica utilizada para medir la semejanza entre dos vectores en un espacio multidimensional, calculando el coseno del ángulo formado entre ellos.
+
+```
+                                             n       
+                                             ∑   Aℹ︎ Bℹ︎  
+similitud(A, B) = cos(γ) =    A · B          i=1                    A₁ B₁ + A₂ B₂ + A₃ B₃
+                          ------------- = ----------------- = ------------------------------------
+                          ||A||  ||B||      n         n        √A₁² + A₂² + A₃²... + √B₁² + B₂² + B₃²...
+                                            ∑  Aℹ²    ∑  Bℹ²
+                                          √ i=1     √ i=1
+                                           
+
+```
+
+### INTERPRETACIÓN DE LA SIMILITUD DE COSENOS
+
+| Ángulo θ | cos(θ) | Significado |
+|:---------|:-------|:-----------|
+|    0°	   |    1	| Misma dirección (muy relacionados) |
+|   90°    |    0	| Sin relación |
+|   180°   |   -1	|  Opuestos |
+
+Entonces: cerca de 1 = más relacionados, cerca de 0 = sin relación. La función devuelve un coseno por eso es de -1 a 1
+
+> Si usamos `math.acos` si devuelve el ángulo 
