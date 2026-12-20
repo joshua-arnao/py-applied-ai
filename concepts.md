@@ -127,3 +127,19 @@ similitud(A, B) = cos(γ) =    A · B          i=1                    A₁ B₁ 
 Entonces: cerca de 1 = más relacionados, cerca de 0 = sin relación. La función devuelve un coseno por eso es de -1 a 1
 
 > Si usamos `math.acos` si devuelve el ángulo 
+
+## BASE DE DATOS VECTORIALES
+Guarda el signidicado de los datos como coordenadas numéricas en un espacio multidimensional y busca similitud semántica.
+
+### ¿COMO SE USAN?
+Se usan para impulsar casos de uso de búsquedas vectoriales, como la búsqueda visual, semántica y multimodal. Se ha usado para modelos de IA generativa para crear agentes.
+
+### BASES DE DATOS VECTORIALES
+Picone, Chroma, Milvus, Pgvectos, Weaviate 
+
+#### CHROMADB
+Base de datos diseñada para almacenar, orgnizar y buscar vectores numéricos(embeddings) junto con el texto y metadata que se originó.
+
+- ALGORITMO HNSW
+HNSW, Hierarchical Navigable Small World. Organiza los vectore en una estrucutra de grafo jerárquico, permitiendo encontrar los vectores mas similares sin comparar contra tods los existentes. Eso lo hace rápido
+
