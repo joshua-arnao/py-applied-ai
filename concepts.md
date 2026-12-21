@@ -142,4 +142,8 @@ Base de datos diseñada para almacenar, orgnizar y buscar vectores numéricos(em
 
 - ALGORITMO HNSW
 HNSW, Hierarchical Navigable Small World. Organiza los vectore en una estrucutra de grafo jerárquico, permitiendo encontrar los vectores mas similares sin comparar contra tods los existentes. Eso lo hace rápido
-
+- CONCEPTOS IMPORTANTES
+    - **Collection**: Unidad principal equivalente a una tabla SQL.
+    - **Docuement**: El texto original del chunk.
+    - **Embeddings**: El vector numérico que representa el significado del documento.
+    - **Metada**: Información adicional que acompaña a cada documento.
