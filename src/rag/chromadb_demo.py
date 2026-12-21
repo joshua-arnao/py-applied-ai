@@ -33,3 +33,14 @@ def create_collection(client, name: str):
     )
 
     return collecton
+
+
+def add_document(collection, documents: list[dict]) -> None:
+    """Agrega docuemtos a ChromaDB"""
+    collection.add(
+        ids=[doc["ids"] for doc in documents],
+        documents=[doc["texto"] for doc in documents],
+        metadatas=[doc["metadata"] for doc in documents]
+    )
+
+    print(f"OK {len(documents)} documentos agregados a ChromaDB")
