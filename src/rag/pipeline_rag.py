@@ -16,21 +16,27 @@ class RAGPipeline:
     """Pipeline RAG Completo"""
 
     def __init__(self, collection_name: str, db_path: str = "./data/chromadb"):
+        # 1. Create ChromaDB Client
+        # 1.1 Inicializar ChromaDB
         self.chroma_client = chromadb.PersistentClient(path=db_path)
 
+        # 2. Create Collection
+        # 2.1 Inicializar embedding
         self.embeddings_fn = embedding_functions.OpenAIEmbeddingFunction(
             api_key=OPENAI_API_KEY,
             model_name="text-embedding-3-small"
         )
 
+        # 2.2 crear collection
         self.collection = self.chroma_client.get_or_create_collection(
             name=collection_name,
             embedding_function=self.embeddings_fn
         )
 
-        print(f"RAG Pipeline iniciado, Colección: {collection_name}"
-              f"Documentos: {self.collection.count()}")
+        print(f"RAG Pipeline iniciado, Colección: {collection_name}")
+        print(f"Documentos indexados actualmente: {self.collection.count()}")
 
+    # Agregar textos a la base de conocimiento
     def index_texts(
             self,
             texts: list[str],
@@ -49,9 +55,10 @@ class RAGPipeline:
             metadatas=metadatas
         )
 
-        print(f"{len(texts)} framentos indexados"
-              f"Total en DB: {self.collection.count()}")
+        print(f"{len(texts)} fragmentos indexados")
+        print(f"Total de documentos en DB: {self.collection.count()}")
 
+    # Dividir los textos y generar los chunks e indexarlos
     def index_chunks(
         self,
         long_text: str,
@@ -83,6 +90,8 @@ class RAGPipeline:
             metadatas.append(meta)
         self.index_texts(chunks, metadatas)
 
+        print(f"chunks {chunks}")
+
         return len(chunks)
 
     def retrieve_context(
@@ -99,10 +108,12 @@ class RAGPipeline:
 
         fragments = []
 
+        print(f"distancias chromadb: {results["distances"][0]}")
+
         for i in range(len(results["documents"][0])):
             similarity = round(1-(results["distances"][0][i]), 3)
 
-            if similarity > 0.4:
+            if similarity > 0.3:
                 fragments.append({
                     "texto": results["documents"][0][i],
                     "metadata": results["metadatas"][0][i],
@@ -129,20 +140,20 @@ class RAGPipeline:
             }
 
         if verbose:
-            print(f"\nFragmentos recuperados para: {question}")
+            print(f"\n-> Fragmentos recuperados para: {question}")
 
             for fragment in fragments:
                 print(
-                    f"[{fragment['similitud']}]"
-                    f"{fragment['texto'][:80]}..."
+                    f"[{fragment['similitud']}] - {fragment['texto'][:40]}..."
                 )
 
         # 2. Construir contexto para el LLM
         context_text = "\n\n--\n\n".join([
             f"[Fuente: {fragment['metadata'].get('fuente', 'desconocida')}]\n"
             f"{fragment['texto']}" for fragment in fragments
-
         ])
+
+        print(f"context_Text: {context_text}")
 
         # 3. Generar la respuesta con LLM usando el contexto
         system_prompt = """Eres un asistente experto que responde preguntas
@@ -219,7 +230,7 @@ if __name__ == "__main__":
     print("RAG PIPELINE")
     print("-"*40)
 
-    rag = RAGPipeline("python_knowledge_base")
+    rag = RAGPipeline("python_knowledge_base_5")
 
     if rag.collection.count() == 0:
         print("\nIndexando base de conocimientos...")
@@ -228,9 +239,10 @@ if __name__ == "__main__":
         rag.index_texts(texts, metas)
 
     questions = [
-        "¿Quién creo Python",
-        "¿Como manejo excepciones en pyhon?",
-        "¿Cómo instalo jango"
+        "¿Quién creo Python?",
+        # "¿Como manejo excepciones en pyhon?",
+        # "¿Cómo instalo jango",
+        # "¿Qué puede hacer python?"
     ]
 
     print("\n-"*40)
@@ -238,12 +250,13 @@ if __name__ == "__main__":
     print("-"*40)
 
     for question in questions:
-        print(f"Pregunta: {question}")
+        print(f"\nPREGUNTA: {question}")
 
         result = rag.answer(question, n_fragments=2, verbose=True)
 
-        print(f"RESPUESTA:\n {result['respuesta']}")
-        print("**Metricas**")
-        print(f"Tokens usados: {result.get('tokens_usados', 'N/A')}")
-        print(f"Fragmentos: {len(result['fragmentos_usados'])}")
-        print(f"Tiene contecto: {(result['tiene_contexto'])}")
+        print(f"\nRESPUESTA:\n{result['respuesta']}")
+        print("\t--**Metricas**--------")
+        print(f"\t- Tokens usados: {result.get('tokens_usados', 'N/A')}")
+        print(f"\t- Fragmentos: {len(result['fragmentos_usados'])}")
+        print(f"\t- Tiene contecto: {(result['tiene_contexto'])}")
+        print("-"*40)
